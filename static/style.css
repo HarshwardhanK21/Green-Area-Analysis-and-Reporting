@@ -1,0 +1,122 @@
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body Styling */
+body {
+    background-color: #000000;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo Space */
+.logo-space {
+    height: 90px; /* Reserved space for future logo */
+    width: 100%;
+}
+
+/* Main Heading */
+h1 {
+    color: #00ff66;
+    font-size: 42px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* Form Container */
+form {
+    background: #111111;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* File Input */
+input[type="file"] {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #00ff66;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #00ff66, #00cc55);
+    border: none;
+    border-radius: 30px;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #00cc55, #00ff66);
+    transform: scale(1.05);
+}
+
+/* Divider */
+hr {
+    width: 60%;
+    border: 1px solid #222;
+    margin: 35px 0;
+}
+
+/* Result Box */
+#resultBox {
+    background: #111111;
+    border-radius: 12px;
+    padding: 25px 35px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.25);
+}
+
+/* Result Heading */
+#resultBox h3 {
+    color: #12c359;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Result Text */
+#resultBox p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+/* Highlight Values */
+#resultBox span {
+    color: #00ff66;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    form,
+    #resultBox {
+        padding: 20px;
+    }
+}

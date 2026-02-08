@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Green Area Analysis System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Green Area Analysis</h1>
+
+<form id="uploadForm">
+    <input type="file" id="imageInput" name="image" accept="image/*" required>
+    <br><br>
+    <button type="submit">Predict</button>
+</form>
+
+<hr>
+
+<div id="resultBox" style="display:none;">
+    <h3>Prediction Result</h3>
+    <p><strong>Result:</strong> <span id="result"></span></p>
+    <p><strong>Confidence:</strong> <span id="confidence"></span></p>
+    <p><strong>Green Percentage:</strong> <span id="green"></span>%</p>
+    <p><strong>Hazard Level:</strong> <span id="hazard"></span></p>
+    <p><strong>Message:</strong> <span id="message"></span></p>
+</div>
+
+<script>
+document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const fileInput = document.getElementById("imageInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select an image");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    const response = await fetch("/predict", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("result").innerText = data.result;
+    document.getElementById("confidence").innerText = data.confidence;
+    document.getElementById("green").innerText = data.green_percentage;
+    document.getElementById("hazard").innerText = data.hazard_level;
+    document.getElementById("message").innerText = data.message;
+});
+</script>
+
+</body>
+</html>
